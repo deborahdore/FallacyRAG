@@ -1,0 +1,14 @@
+{
+    "epoch": 5.0,
+    "predict_accuracy": 0.6758409785932722,
+    "predict_f1_Fallacy": 0.7005649717514124,
+    "predict_f1_NoFallacy": 0.6466666666666666,
+    "predict_f1_macro": 0.6736158192090396,
+    "predict_loss": 0.703326940536499,
+    "predict_precision": 0.6803303880138303,
+    "predict_recall": 0.6755947927577435,
+    "predict_runtime": 3.1205,
+    "predict_samples": 327,
+    "predict_samples_per_second": 104.792,
+    "predict_steps_per_second": 13.139
+}

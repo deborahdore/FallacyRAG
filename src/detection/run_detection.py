@@ -330,6 +330,11 @@ def main():
 
     model.config.label2id = label_to_id
     model.config.id2label = {id: label for label, id in label_to_id.items()}
+    # NeoBERT uses max_length as a model param; skip the generation-param save check
+    # (method was renamed in transformers v5, so patch both names)
+    if config.model_type == "neobert":
+        for name in ("_get_generation_parameters", "_get_non_default_generation_parameters"):
+            setattr(type(model.config), name, lambda self: {})
 
     max_seq_length = tokenizer.model_max_length
     if max_seq_length is None or max_seq_length > 100_000:

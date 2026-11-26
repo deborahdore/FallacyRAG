@@ -1,0 +1,19 @@
+{
+  "subset_accuracy": 0.006097560975609756,
+  "hamming_loss": 0.16565040650406504,
+  "f1_micro": 0.012121212121212121,
+  "f1_macro": 0.011111111111111112,
+  "f1_weighted": 0.011788617886178862,
+  "f1_samples": 0.006097560975609756,
+  "precision_micro": 1.0,
+  "precision_macro": 0.16666666666666666,
+  "recall_micro": 0.006097560975609756,
+  "recall_macro": 0.005747126436781609,
+  "f1_AdHominem": 0.0,
+  "f1_AppealtoAuthority": 0.06666666666666667,
+  "f1_AppealtoEmotion": 0.0,
+  "f1_FalseCause": 0.0,
+  "f1_Slipperyslope": 0.0,
+  "f1_Slogans": 0.0,
+  "predict_samples": 164
+}

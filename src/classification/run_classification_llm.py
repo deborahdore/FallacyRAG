@@ -544,6 +544,64 @@ def compute_metrics(predictions: list[list[str]], references: list[list[str]]) -
     return metrics
 
 
+def _dequantize_mistral_small4(model_name_or_path: str) -> str:
+    """Write a bf16 copy of the FP8 Mistral Small 4 checkpoint once and return its path."""
+    import glob
+    import json
+    import shutil
+
+    import torch
+    from safetensors import safe_open
+    from safetensors.torch import save_file
+
+    src = model_name_or_path.rstrip("/")
+    dst = src + "-BF16"
+    cfg = json.load(open(f"{src}/config.json"))
+    if "quantization_config" not in cfg:
+        return src
+    # config.json is written last, so its presence means a finished conversion
+    if os.path.exists(f"{dst}/config.json"):
+        logger.info(f"Using existing bf16 copy: {dst}")
+        return dst
+    logger.info(f"Dequantizing FP8 checkpoint to bf16 in {dst} (one-time)")
+    os.makedirs(dst, exist_ok=True)
+
+    shards = sorted(glob.glob(f"{src}/model*.safetensors"))
+    # a scale can sit in a different shard than its weight
+    where = {}
+    for f in shards:
+        with safe_open(f, "pt") as sf:
+            for k in sf.keys():
+                where[k] = f
+
+    weight_map = {}
+    for f in shards:
+        out = {}
+        with safe_open(f, "pt") as sf:
+            for k in sf.keys():
+                if k.endswith("_scale_inv") or "activation_scale" in k or "input_scale" in k:
+                    continue
+                t = sf.get_tensor(k)
+                if t.dtype in (torch.float8_e4m3fn, torch.float8_e5m2):
+                    with safe_open(where[k + "_scale_inv"], "pt") as ss:
+                        s = ss.get_tensor(k + "_scale_inv")
+                    t = (t.float() * s.float()).to(torch.bfloat16)
+                out[k] = t
+        name = os.path.basename(f)
+        save_file(out, f"{dst}/{name}", metadata={"format": "pt"})
+        weight_map.update({k: name for k in out})
+        logger.info(f"Converted {name}")
+
+    json.dump({"metadata": {}, "weight_map": weight_map}, open(f"{dst}/model.safetensors.index.json", "w"), indent=2)
+    for f in os.listdir(src):
+        if os.path.isfile(f"{src}/{f}") and not f.endswith(".safetensors") and f not in ("config.json", "model.safetensors.index.json"):
+            shutil.copy(f"{src}/{f}", dst)
+    cfg.pop("quantization_config", None)
+    cfg.get("text_config", {}).pop("quantization_config", None)
+    json.dump(cfg, open(f"{dst}/config.json", "w"), indent=2)
+    return dst
+
+
 def _is_prequantized(model_name_or_path: str, **config_kwargs) -> bool:
     """Return True if the checkpoint already ships its own quantization_config (e.g. Mxfp4)."""
     from transformers import AutoConfig
@@ -959,6 +1017,9 @@ def main():
     SYSTEM_PROMPT = get_classification_prompt(data_args.train_file)
     _apply_label_config(data_args.train_file)
 
+    if "Mistral-Small-4" in model_args.model_name_or_path and os.path.isdir(model_args.model_name_or_path):
+        model_args.model_name_or_path = _dequantize_mistral_small4(model_args.model_name_or_path)
+
     logger.setLevel(logging.INFO)
     datasets.utils.logging.set_verbosity(logging.INFO)
 
@@ -1117,6 +1178,10 @@ class _FineTunedLocalEngine:
         self.model = model
         self.tokenizer = tokenizer
         self.tokenizer.padding_side = "left"
+        # MoE aux loss breaks cached generation (router logits vs full mask shape)
+        if hasattr(self.model.config, "output_router_logits"):
+            self.model.config.output_router_logits = False
+        self.model.eval()
         self.max_new_tokens = llm_args.max_new_tokens
         self.temperature = llm_args.temperature
         self.batch_size = llm_args.inference_batch_size

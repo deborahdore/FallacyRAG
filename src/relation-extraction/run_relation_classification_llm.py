@@ -944,6 +944,10 @@ class _FineTunedLocalEngine:
         self.model = model
         self.tokenizer = tokenizer
         self.tokenizer.padding_side = "left"
+        # MoE aux loss breaks cached generation (router logits vs full mask shape)
+        if hasattr(self.model.config, "output_router_logits"):
+            self.model.config.output_router_logits = False
+        self.model.eval()
         self.max_new_tokens = llm_args.max_new_tokens
         self.temperature = llm_args.temperature
         self.batch_size = llm_args.inference_batch_size

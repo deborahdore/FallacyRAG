@@ -1,0 +1,18 @@
+{
+    "epoch": 3.0,
+    "eval_accuracy": 0.524390243902439,
+    "eval_f1_AdHominem": 0.5573770491803278,
+    "eval_f1_AppealtoAuthority": 0.5106382978723404,
+    "eval_f1_AppealtoEmotion": 0.5571428571428572,
+    "eval_f1_FalseCause": 0.5142857142857142,
+    "eval_f1_Slipperyslope": 0.37037037037037035,
+    "eval_f1_Slogans": 0.4444444444444444,
+    "eval_f1_macro": 0.4923764555493424,
+    "eval_loss": 1.1006343364715576,
+    "eval_precision": 0.4695280310705842,
+    "eval_recall": 0.7094929109945797,
+    "eval_runtime": 2.0959,
+    "eval_samples": 164,
+    "eval_samples_per_second": 78.249,
+    "eval_steps_per_second": 10.02
+}
