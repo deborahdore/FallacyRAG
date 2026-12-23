@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=llm_relation_classification
-#SBATCH --account=fuo@a100
+#SBATCH --account=your_account
 #SBATCH -C a100
 #SBATCH --ntasks=2
 #SBATCH --ntasks-per-node=2
@@ -13,11 +13,10 @@
 
 #SBATCH --hint=nomultithread
 
-#SBATCH --mail-user=deborah.dore@inria.fr
+#SBATCH --mail-user=your.email@example.com
 #SBATCH --mail-type=FAIL
 
 module purge
-module load arch/a100
 module load cuda/13.0.3
 module load miniforge/24.9.0
 

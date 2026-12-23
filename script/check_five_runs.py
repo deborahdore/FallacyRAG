@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify completeness of the FallacyRAG 5-runs (multi-seed) detection grid.
+"""Verify completeness of the 5-runs (multi-seed) detection grid.
 Checks that every config has all 15 model folders, each with its 5 seed runs carrying the
 completion marker (``predict_results.json`` for encoders, ``predict_results_metrics.json`` for
 LLMs). LLM seeds are checked per prompting mode (``mode-<mode>_*`` run folders). Missing or unexpected items are reported one per line and the exit code is non-zero.
@@ -46,9 +46,9 @@ SENTENCE_ENRICHED = "temporal=false-retriever=false-mode=sentence-enriched-summa
 # Config folders expected in each five-runs dataset: baseline (+ sentence-enriched) + best RAG config
 EXPECTED_CONFIGS = {
     "elecdeb60to20-detection": [BASELINE, SENTENCE_ENRICHED,
-                                "temporal=true-retriever=ddore14-sentence-roosebert-search=hybrid-rerank=cross-encoder-ms-marco-minilm-l-6-v2-query=relations_labeled-summarizer=false"],
+                                "temporal=true-retriever=anonymous-sentence-roosebert-search=hybrid-rerank=cross-encoder-ms-marco-minilm-l-6-v2-query=relations_labeled-summarizer=false"],
     "elecdeb60to20-classification": [BASELINE, SENTENCE_ENRICHED,
-                                     "temporal=false-retriever=ddore14-sentence-roosebert-search=hybrid-rerank=cross-encoder-ms-marco-minilm-l-6-v2-query=relations_labeled-summarizer=false"],
+                                     "temporal=false-retriever=anonymous-sentence-roosebert-search=hybrid-rerank=cross-encoder-ms-marco-minilm-l-6-v2-query=relations_labeled-summarizer=false"],
     "propaganda-detection": [BASELINE,
                              "temporal=false-retriever=sentence-transformers-all-mpnet-base-v2-search=hybrid-rerank=cross-encoder-ms-marco-minilm-l-6-v2-query=relations_labeled-summarizer=false"],
     "LIARArg-relation-classification": ["baseline"],

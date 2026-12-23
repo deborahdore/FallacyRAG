@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify completeness of the FallacyRAG single-run detection experiment grid.
+"""Verify completeness of the single-run detection experiment grid.
 Checks that every config has the expected model folders, each with the right number of
 hyperparameter combinations carrying the completion marker (``predict_results.json`` for
 encoders, ``predict_results_metrics.json`` for LLMs). Problems are reported and the exit code
@@ -35,8 +35,8 @@ LLMS = [
 BASIC_FOLDER = ["temporal=false-retriever=false-summarizer=false", "baseline",
                 "temporal=false-retriever=false-mode=sentence-enriched-summarizer=false"]
 
-BEST_FOLDER_ELECDEB60TO20_DETECTION = "temporal=true-retriever=ddore14-sentence-roosebert-search=hybrid-rerank=cross-encoder-ms-marco-minilm-l-6-v2-query=relations_labeled-summarizer=false"
-BEST_FOLDER_ELECDEB60TO20_CLASSIFICATION = "temporal=false-retriever=ddore14-sentence-roosebert-search=hybrid-rerank=cross-encoder-ms-marco-minilm-l-6-v2-query=relations_labeled-summarizer=false"
+BEST_FOLDER_ELECDEB60TO20_DETECTION = "temporal=true-retriever=anonymous-sentence-roosebert-search=hybrid-rerank=cross-encoder-ms-marco-minilm-l-6-v2-query=relations_labeled-summarizer=false"
+BEST_FOLDER_ELECDEB60TO20_CLASSIFICATION = "temporal=false-retriever=anonymous-sentence-roosebert-search=hybrid-rerank=cross-encoder-ms-marco-minilm-l-6-v2-query=relations_labeled-summarizer=false"
 
 BEST_FOLDER_PROPAGANDA_DETECTION = "temporal=false-retriever=sentence-transformers-all-mpnet-base-v2-search=hybrid-rerank=cross-encoder-ms-marco-minilm-l-6-v2-query=relations_labeled-summarizer=false"
 

@@ -17,7 +17,7 @@ rootutils.setup_root(__file__, indicator=".project-root", pythonpath=True, cwd=T
 from src.utils.fallacy_loader import FallacyLoader
 from src.utils.util import normalize_text
 
-KNOWLEDGE_BASE_PATH = "/Users/ddore/Documents/knowledge_base/"
+KNOWLEDGE_BASE_PATH = "knowledge_base/"
 KNOWLEDGE_BASE_DIRECTORIES = [
     "bills",
     "definitions",
@@ -29,14 +29,14 @@ KNOWLEDGE_BASE_DIRECTORIES = [
     "people",
 ]
 # Same store create_db.py reads (--persist-directory default + retriever name)
-CHROMA_PATH = "/Users/ddore/Documents/chromadb/ddore14-Sentence-RooseBERT"
+CHROMA_PATH = "chromadb/anonymous-Sentence-RooseBERT"
 CHUNK_SIZE = 1000
 CHUNK_OVERLAP = 200
 KEY_LEN = 50
 
 BEST_FOLDERS = {
-    "detection": "temporal=true-retriever=ddore14-sentence-roosebert-search=hybrid-rerank=cross-encoder-ms-marco-minilm-l-6-v2-query=relations_labeled-summarizer=false",
-    "classification": "temporal=false-retriever=ddore14-sentence-roosebert-search=hybrid-rerank=cross-encoder-ms-marco-minilm-l-6-v2-query=relations_labeled-summarizer=false",
+    "detection": "temporal=true-retriever=anonymous-sentence-roosebert-search=hybrid-rerank=cross-encoder-ms-marco-minilm-l-6-v2-query=relations_labeled-summarizer=false",
+    "classification": "temporal=false-retriever=anonymous-sentence-roosebert-search=hybrid-rerank=cross-encoder-ms-marco-minilm-l-6-v2-query=relations_labeled-summarizer=false",
 }
 SPLITS = ["train", "dev", "test"]
 OUTPUT_FILE = "output/retrieval_collection_share_elecdeb60to20.csv"
@@ -48,7 +48,7 @@ pool = [(c.page_content, c.metadata["category"]) for c in splitter.split_documen
 n_bm25 = len(pool)
 
 # Dense leg: read the indexed token-based chunks straight from Chroma (no embedding model needed)
-store = chromadb.PersistentClient(path=CHROMA_PATH).get_collection("FallacyRAG")
+store = chromadb.PersistentClient(path=CHROMA_PATH).get_collection("fallacy_kb")
 total_dense = store.count()
 for start in range(0, total_dense, 10000):
     got = store.get(include=["documents", "metadatas"], limit=10000, offset=start)

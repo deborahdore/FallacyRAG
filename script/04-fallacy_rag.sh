@@ -4,11 +4,11 @@
 #SBATCH --error=logs/encoders_rag_%j.out
 
 #SBATCH --time=36:00:00
-#SBATCH --account=marianne
+#SBATCH --account=your_account
 #SBATCH --gpus=h100:1
 #SBATCH --partition=gpu
 
-#SBATCH --mail-user=deborah.dore@inria.fr
+#SBATCH --mail-user=your.email@example.com
 #SBATCH --mail-type=FAIL
 
 module purge
@@ -18,7 +18,7 @@ conda activate rags
 set -uo pipefail
 
 export TOKENIZERS_PARALLELISM=false
-export HF_HOME="/home/ddore/.cache/huggingface"
+export HF_HOME="$HOME/.cache/huggingface"
 export LD_LIBRARY_PATH=$CONDA_PREFIX/lib:$LD_LIBRARY_PATH
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 
@@ -40,10 +40,10 @@ MODELS=(
     "answerdotai/ModernBERT-base"
     "FacebookAI/roberta-base"
     "casehold/legalbert"
-    "MARIANNE-INRIA/RooseBERT-cont-uncased"
-    "MARIANNE-INRIA/RooseBERT-cont-cased"
-    "MARIANNE-INRIA/RooseBERT-scr-uncased"
-    "MARIANNE-INRIA/RooseBERT-scr-cased"
+    "anonymous/RooseBERT-cont-uncased"
+    "anonymous/RooseBERT-cont-cased"
+    "anonymous/RooseBERT-scr-uncased"
+    "anonymous/RooseBERT-scr-cased"
     "chandar-lab/NeoBERT"
 )
 
