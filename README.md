@@ -1,12 +1,13 @@
 <div align="center">
  
-# Retrieving Relations, Detecting Fallacies: A RAG Approach to Political Debate Analysis
+# RAG for Fallacy Detection and Classification in Political Debates
 
-[![arXiv](https://img.shields.io/badge/arXiv-2508.03250-b31b1b.svg)]([https://arxiv.org/abs/2508.03250](https://arxiv.org/abs/2608.27471))
+*Anonymous repository for double-blind review.*
+
 </div>
 
 <!-- TOC -->
-* [Retrieving Relations, Detecting Fallacies: A RAG Approach to Political Debate Analysis](#retrieving-relations-detecting-fallacies-a-rag-approach-to-political-debate-analysis)
+* [RAG for Fallacy Detection and Classification in Political Debates](#rag-for-fallacy-detection-and-classification-in-political-debates)
   * [🚀 Overview](#-overview)
   * [🔬 Pipeline](#-pipeline)
   * [🎯 Tasks](#-tasks)
@@ -28,14 +29,13 @@
 
 ## 🚀 Overview
 
-**Fallacies** are arguments that rely on faulty or misleading
-reasoning [(Goffredo et al., 2023)](https://aclanthology.org/2023.emnlp-main.684.pdf).
+**Fallacies** are arguments that rely on faulty or misleading reasoning.
 
 The goal of this project is to improve **fallacy detection and classification** in political discourse using
 **Retrieval-Augmented Generation (RAG)**. By grounding models in external knowledge sources, the system aims to provide
 more accurate classifications and clearer explanations of fallacious arguments in US political debates.
 
-The main experiments use the **[ElecDeb60to20](https://3ia-data.inria.fr/en/#)** dataset, which contains transcripts
+The main experiments use the **ElecDeb60to20** dataset, which contains transcripts
 from U.S. political debates from 1960 to 2020. The same pipeline also runs on the **propaganda** dataset, and a
 separate relation-classification pipeline draws on the **LIARArg** corpus.
 
@@ -49,7 +49,7 @@ added.
 
 ## 🔬 Pipeline
 
-![FallacyRAG pipeline](misc/figures/pipeline.png)
+![Pipeline](misc/figures/pipeline.png)
 
 Each sentence is turned into a retrieval **query** — the bare sentence, or the sentence enriched with the argumentative
 components that support or attack it. The query is sent to the **knowledge base** through one of four retrievers (three
@@ -119,8 +119,7 @@ category, so the vector store carries seven).
   onward) together with broad "*History of the United States*" era-overview pages and their linked articles. Each record
   is tagged with its year to support temporal filtering during retrieval.
 - **Definitions**: conceptual definitions and explanations of argumentative fallacies compiled from peer-reviewed
-  research ([Goffredo et al., 2023](https://aclanthology.org/2023.emnlp-main.684.pdf),
-  [Goffredo et al., 2022](https://www.ijcai.org/proceedings/2022/0575.pdf)), 200 fallacy / argumentation / rhetoric
+  research, 200 fallacy / argumentation / rhetoric
   papers published from **2015 onwards**, retrieved from [OpenAlex](https://openalex.org/) and filtered by lexical
   relevance over title and abstract, and the Wikipedia fallacy pages.
 - **Exemplars**: labeled examples of fallacious arguments drawn from public fallacy datasets
@@ -215,11 +214,11 @@ There is one folder per retrieval configuration, and its name *is* the configura
 the results mirror this naming, so a results folder can always be traced back to the data that produced it:
 
 ```
-temporal=true-retriever=ddore14-sentence-roosebert-search=hybrid-rerank=cross-encoder-ms-marco-minilm-l-6-v2-query=relations_labeled-summarizer=false
-│             │                                  │             │                                          │                              └── passage summarization model, or false
-│             │                                  │             │                                          └── query mode: fallacy_relations | relations_labeled (omitted in sentence mode)
-│             │                                  │             └── cross-encoder reranker, or false
-│             │                                  └── search strategy: similarity | mmr | bm25 | hybrid | similarity_score_threshold
+temporal=true-retriever=anonymous-sentence-roosebert-search=hybrid-rerank=cross-encoder-ms-marco-minilm-l-6-v2-query=relations_labeled-summarizer=false
+│             │                                    │             │                                          │                              └── passage summarization model, or false
+│             │                                    │             │                                          └── query mode: fallacy_relations | relations_labeled (omitted in sentence mode)
+│             │                                    │             └── cross-encoder reranker, or false
+│             │                                    └── search strategy: similarity | mmr | bm25 | hybrid | similarity_score_threshold
 │             └── dense embedding model, bm25, or false for no retrieval
 └── temporal filter: only retrieve documents predating the debate
 ```
@@ -399,6 +398,5 @@ retrieval settings as described in [Configuration Folder Names](#configuration-f
 
 ## 📄 License
 
-Inria holds the ownership rights on the code and data in this repository. Use is granted **free of charge to academic
-users for research purposes only**; any other use requires prior consent from Inria. See [`LICENSE`](LICENSE) for the
-full terms.
+Use is granted **free of charge to academic users for research purposes only**; any other use requires prior consent from
+the copyright holder, whose identity is withheld for double-blind review. See [`LICENSE`](LICENSE) for the terms.
