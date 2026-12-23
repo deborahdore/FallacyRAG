@@ -80,8 +80,8 @@ EMBEDDING_MODELS = {
         model_kwargs=model_kwargs,
         encode_kwargs=encode_kwargs,
     ),
-    "ddore14/Sentence-RooseBERT": lambda: HuggingFaceEmbeddings(
-        model_name="ddore14/Sentence-RooseBERT",
+    "anonymous/Sentence-RooseBERT": lambda: HuggingFaceEmbeddings(
+        model_name="anonymous/Sentence-RooseBERT",
         model_kwargs=model_kwargs,
         encode_kwargs=encode_kwargs,
     ),
@@ -170,7 +170,7 @@ def get_vector_store(retriever: str, chromadb_path: str) -> Chroma:
     if cache_key not in _vector_store_cache:
         logger.info(f"Loading vector store for {retriever} from {store_path}")
         _vector_store_cache[cache_key] = Chroma(
-            collection_name="FallacyRAG",
+            collection_name="fallacy_kb",
             embedding_function=EMBEDDING_MODELS[retriever](),
             persist_directory=store_path,
         )
