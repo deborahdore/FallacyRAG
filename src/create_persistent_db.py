@@ -36,7 +36,7 @@ encode_kwargs = {
 
 LOCAL_HF_MODELS = {
     "sentence-transformers/all-mpnet-base-v2",
-    "ddore14/Sentence-RooseBERT",
+    "anonymous/Sentence-RooseBERT",
     "BAAI/bge-large-en-v1.5",
 }
 
@@ -46,8 +46,8 @@ RETRIEVERS = {
         model_kwargs=model_kwargs,
         encode_kwargs=encode_kwargs,
     ),
-    "ddore14/Sentence-RooseBERT": lambda: HuggingFaceEmbeddings(
-        model_name="ddore14/Sentence-RooseBERT",
+    "anonymous/Sentence-RooseBERT": lambda: HuggingFaceEmbeddings(
+        model_name="anonymous/Sentence-RooseBERT",
         model_kwargs=model_kwargs,
         encode_kwargs=encode_kwargs,
     ),
@@ -182,7 +182,7 @@ def main(retriever: str, chunk_size: int, chunk_overlap: int, batch_size: int,
     _apply_gpu_optimizations(embedding_function, retriever)
 
     vector_store = Chroma(
-        collection_name="FallacyRAG",
+        collection_name="fallacy_kb",
         embedding_function=embedding_function,
         persist_directory=persist_directory_path,
     )

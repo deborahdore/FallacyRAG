@@ -68,7 +68,7 @@ def load_vector_store(retriever: str, persist_directory_path: str) -> Chroma:
 
     log.info(f"Loading vector store from: {persist_directory_path}")
     return Chroma(
-        collection_name="FallacyRAG",
+        collection_name="fallacy_kb",
         embedding_function=embedding_fn(),
         persist_directory=persist_directory_path,
     )

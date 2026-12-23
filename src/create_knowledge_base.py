@@ -1,4 +1,4 @@
-"""Build the FallacyRAG knowledge base: bills, people, geography, history, papers and exemplars."""
+"""Build the knowledge base: bills, people, geography, history, papers and exemplars."""
 
 import json
 import logging
@@ -279,7 +279,7 @@ def _download_and_ocr_pdf(url: str) -> str:
             tmp_path = Path(tmp.name)
         resp = requests.get(
             url, timeout=120, stream=True,
-            headers={"User-Agent": "Mozilla/5.0 (compatible; FallacyRAG/1.0)"},
+            headers={"User-Agent": "Mozilla/5.0 (compatible; fallacy-kb-builder/1.0)"},
         )
         resp.raise_for_status()
         tmp_path.write_bytes(resp.content)
