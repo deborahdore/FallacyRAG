@@ -399,7 +399,7 @@ for SEED in "${{SEEDS[@]}}"; do
           --rdzv_backend=c10d \\
           --rdzv_endpoint=${{MASTER_ADDR}}:${{MASTER_PORT}} \\
           "src/${{task}}/run_${{task}}_llm.py" \\
-          --model_name_or_path "/lustre/fsmisc/dataset/HuggingFace_Models/$model" \\
+          --model_name_or_path "$model" \\
           --cache_dir "$CACHE_DIR" \\
           --train_file "$TRAIN_FILE" \\
           --validation_file "$VAL_FILE" \\
@@ -450,7 +450,7 @@ for SEED in "${{SEEDS[@]}}"; do
           --rdzv_backend=c10d \\
           --rdzv_endpoint=${{MASTER_ADDR}}:${{MASTER_PORT}} \\
           "src/${{task}}/run_${{task}}_llm.py" \\
-          --model_name_or_path "/lustre/fsmisc/dataset/HuggingFace_Models/$model" \\
+          --model_name_or_path "$model" \\
           --cache_dir "$CACHE_DIR" \\
           --train_file "$TRAIN_FILE" \\
           --validation_file "$VAL_FILE" \\
@@ -668,7 +668,7 @@ for SEED in "${{SEEDS[@]}}"; do
           --rdzv_backend=c10d \\
           --rdzv_endpoint=${{MASTER_ADDR}}:${{MASTER_PORT}} \\
           "$SCRIPT" \\
-          --model_name_or_path "/lustre/fsmisc/dataset/HuggingFace_Models/$model" \\
+          --model_name_or_path "$model" \\
           --cache_dir "$CACHE_DIR" \\
           --train_file "$TRAIN_FILE" \\
           --validation_file "$VAL_FILE" \\
@@ -716,7 +716,7 @@ for SEED in "${{SEEDS[@]}}"; do
           --rdzv_backend=c10d \\
           --rdzv_endpoint=${{MASTER_ADDR}}:${{MASTER_PORT}} \\
           "$SCRIPT" \\
-          --model_name_or_path "/lustre/fsmisc/dataset/HuggingFace_Models/$model" \\
+          --model_name_or_path "$model" \\
           --cache_dir "$CACHE_DIR" \\
           --train_file "$TRAIN_FILE" \\
           --validation_file "$VAL_FILE" \\
